@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> 4 Yuvaraj | Python Full Stack Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="responsive.css"/>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- ========== NAVBAR ========== -->
+<nav>
+  <div class="nav-logo" style="font-family: sans-serif;">Yuvaraj S</div>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <button class="theme-btn" id="themeBtn" title="Toggle theme">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+    </li>
+  </ul>
+
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- Mobile overlay -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#home"      onclick="closeMenu()">Home</a>
+  <a href="#about"     onclick="closeMenu()">About</a>
+  <a href="#education" onclick="closeMenu()">Education</a>
+  <a href="#skills"    onclick="closeMenu()">Skills</a>
+  <a href="#projects"  onclick="closeMenu()">Projects</a>
+  <a href="#contact"   onclick="closeMenu()">Contact</a>
+  <div class="mob-menu-bottom">
+    <span id="mobThemeLabel">Switch to Light</span>
+    <button class="theme-btn" id="themeBtnMob">
+      <i class="fa-solid fa-sun" id="themeIconMob"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ========== TICKER ========== -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Python Developer <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Full Stack Developer <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Django &amp; Flask <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">React.js <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">REST API Builder <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">B.E. CSE 2025 <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Open to Work <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">MySQL &amp; SQLite <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Python Developer <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Full Stack Developer <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Django &amp; Flask <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">React.js <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">REST API Builder <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">B.E. CSE 2025 <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Open to Work <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">MySQL &amp; SQLite <span class="ticker-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="home" class="section-bg">
+  <div class="hero-grid">
+
+    <div>
+      <h1 class="hero-name" style="font-family: serif;">Hi, I'm<br><span>Yuvaraj</span></h1>
+      <p class="hero-role">Python Full Stack Developer</p>
+      <p class="hero-desc">B.E. Computer Science graduate (2025) from Anna University. I build clean, scalable web apps using Python, Django, Flask and React.js. Fresher &amp; ready to contribute!</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View Projects →</a>
+        <a href="#contact"  class="btn btn-outline">Hire Me</a>
+      </div>
+      <div class="hero-socials">
+        <a href="" class="soc li" title="LinkedIn"  target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="" class="soc gh" title="GitHub"    target="_blank"><i class="fa-brands fa-github"></i></a>
+        <a href="" class="soc wa" title="WhatsApp"  target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="" class="soc ig" title="Instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+      <div class="avatar"><img src="myimg.jpg" alt="" style="width: 100%;border-radius: 50%;"></div>
+      <div class="card-name">Yuvaraj</div>
+      <div class="card-role">Python Developer · Full Stack</div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-num">4+</div><div class="stat-lbl">Projects</div></div>
+        <div class="stat-box"><div class="stat-num">2025</div><div class="stat-lbl">Graduate</div></div>
+        <div class="stat-box"><div class="stat-num">B.E.</div><div class="stat-lbl">CSE Degree</div></div>
+        <div class="stat-box"><div class="stat-num">∞</div><div class="stat-lbl">Curiosity</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== ABOUT ========== -->
+<section id="about" class="section-surface reveal">
+  <div class="section-hd">
+    <div class="eyebrow"></div>
+    <h2>Who <span>I Am</span></h2>
+    <p>A motivated fresher ready to make an impact</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="about-wrap">
+    <div class="about-grid">
+
+      <!-- Photo -->
+      <div class="about-photo reveal">
+        <div class="photo-frame">
+          <img src="myimg.jpg" alt="Yuvaraj" onerror="this.style.display='none'"/>
+        </div>
+        <div class="photo-status"><span class="pulse-dot"></span> Open to Work</div>
+      </div>
+
+      <!-- Text -->
+      <div class="about-text reveal">
+        <p>I'm a fresh B.E. Computer Science &amp; Engineering graduate from Anna University (2025 batch), specializing in Python and Full Stack Development. I love building products that are both technically sound and delightful to use.</p>
+        <p>With hands-on experience in Python, Django, Flask, React.js and REST APIs, I'm equipped to handle the full web stack — from pixel-perfect frontends to robust backend systems and databases.</p>
+        <div class="info-grid">
+          <div class="info-item"><span class="lbl">Name:</span><span class="val">Yuvaraj</span></div>
+          <div class="info-item"><span class="lbl">Degree:</span><span class="val">B.E. CSE</span></div>
+          <div class="info-item"><span class="lbl">Email:</span><span class="val">03yuvaraj03@gmail.com</span></div>
+          <div class="info-item"><span class="lbl">University:</span><span class="val">Anna University</span></div>
+          <div class="info-item"><span class="lbl">Phone:</span><span class="val">+91 97865 67743</span></div>
+          <div class="info-item"><span class="lbl">Pass Out:</span><span class="val">2025</span></div>
+          <div class="info-item"><span class="lbl">Location:</span><span class="val">Ramanathapuram, TN</span></div>
+          <div class="info-item"><span class="lbl">Status:</span><span class="val" style="color:var(--teal)">Open to Work ✅</span></div>
+        </div>
+
+        <!-- ★ UPDATED: Button group with Contact Me + Download CV side by side -->
+        <div class="about-btn-group">
+          <a href="#contact" class="btn btn-primary">Contact Me →</a>
+          <a href="Yuvaraj_Resume.pdf" download="Yuvaraj_Resume.pdf" class="btn btn-download">
+            <i class="fa-solid fa-download"></i> Download CV
+          </a>
+        </div>
+
+        <div class="traits">
+          <span class="trait">🧩 Problem Solver</span>
+          <span class="trait">🚀 Fast Learner</span>
+          <span class="trait">🤝 Team Player</span>
+          <span class="trait">💡 Creative</span>
+          <span class="trait">📐 Detail Oriented</span>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="reveal">
+        <div class="detail-card">
+          <span class="d-badge d-teal">Education</span>
+          <h4>B.E. Computer Science &amp; Engineering</h4>
+          <p>Anna University, Tamil Nadu</p>
+          <p class="d-sub teal">🎓 Passed Out: 2025</p>
+        </div>
+        <div class="detail-card">
+          <span class="d-badge d-amber">Specialization</span>
+          <h4>Python Full Stack Development</h4>
+          <p>Certified Course — Completed</p>
+          <p class="d-sub amber">⚡ Django · Flask · React · REST APIs</p>
+        </div>
+        <div class="detail-card" style="display:flex;gap:14px;align-items:center;">
+          <div style="font-size:1.8rem;">📍</div>
+          <div>
+            <p class="d-sub teal" style="font-size:0.68rem;letter-spacing:0.06em;">LOCATION</p>
+            <h4 style="font-size:0.94rem;">Ramanathapuram, Tamil Nadu</h4>
+            <p class="d-sub teal">Open to remote &amp; relocation</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== EDUCATION ========== -->
+<section id="education" class="section-bg reveal">
+  <div class="section-hd">
+    <div class="eyebrow"></div>
+    <h2>My <span>Education</span></h2>
+    <p>Academic background &amp; qualifications</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="edu-timeline">
+
+    <div class="edu-item reveal">
+      <div class="edu-dot">🎓</div>
+      <div class="edu-body">
+        <span class="edu-year d-teal">2021 – 2025</span>
+        <h4>B.E. Computer Science &amp; Engineering</h4>
+        <p>Ultra College of Engineering and Technology , Anna University, Tamil Nadu</p>
+        <p class="grade">🏛 Passed Out: 2025 &nbsp;|&nbsp; Fresher</p>
+      </div>
+    </div>
+
+    <div class="edu-item reveal">
+      <div class="edu-dot">📚</div>
+      <div class="edu-body">
+        <span class="edu-year d-amber">2020 – 2021</span>
+        <h4>Higher Secondary Certificate (HSC) — 12th Grade</h4>
+        <p>Tamil Nadu State Board</p>
+        <p class="grade">📖 Stream: Computer Science</p>
+      </div>
+    </div>
+
+    <div class="edu-item reveal">
+      <div class="edu-dot">🏫</div>
+      <div class="edu-body">
+        <span class="edu-year d-blue">2018 – 2019</span>
+        <h4>Secondary School Certificate (SSLC) — 10th Grade</h4>
+        <p>Tamil Nadu State Board</p>
+        <p class="grade">📖 Tamil Nadu Board of Secondary Education</p>
+      </div>
+    </div>
+
+    <div class="edu-item reveal">
+      <div class="edu-dot">⚡</div>
+      <div class="edu-body">
+        <span class="edu-year d-teal">2026</span>
+        <h4>Python Full Stack Development — Certification</h4>
+        <p>Completed Professional Course</p>
+        <p class="grade">🛠 JavaScript  · Django · Flask · React.js · REST APIs · MySQL</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== SKILLS ========== -->
+<section id="skills" class="section-surface reveal">
+  <div class="section-hd">
+    <div class="eyebrow"></div>
+    <h2><span>Skills</span><br> What I Work <span>With</span></h2>
+    <p>Technologies and tools in my stack</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <span class="sk-icon">🐍</span>
+      <h4>Python &amp; Backend</h4>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Django</span>
+        <span class="tag">Flask</span><span class="tag">REST APIs</span>
+        <span class="tag">OOP</span><span class="tag">Data Structures</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="sk-icon">🌐</span>
+      <h4>Frontend</h4>
+      <div class="tags">
+        <span class="tag">HTML5</span><span class="tag">CSS3</span>
+        <span class="tag">JavaScript</span><span class="tag">React.js</span>
+        <span class="tag">Bootstrap</span><span class="tag">Responsive</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="sk-icon">🗄️</span>
+      <h4>Database &amp; Tools</h4>
+      <div class="tags">
+        <span class="tag">MySQL</span><span class="tag">SQLite</span>
+        <span class="tag">PostgreSQL</span><span class="tag">Git</span>
+        <span class="tag">GitHub</span><span class="tag">Postman</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="sk-icon">☁️</span>
+      <h4>Concepts</h4>
+      <div class="tags">
+        <span class="tag">MVC</span><span class="tag">CRUD</span>
+        <span class="tag">Authentication</span><span class="tag">API Integration</span>
+        <span class="tag">Agile</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="sk-icon">🧠</span>
+      <h4>Soft Skills</h4>
+      <div class="tags">
+        <span class="tag">Problem Solving</span><span class="tag">Teamwork</span>
+        <span class="tag">Communication</span><span class="tag">Adaptability</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="sk-icon">🌍</span>
+      <h4>Languages</h4>
+      <div class="tags">
+        <span class="tag">Tamil — Native</span>
+        <span class="tag">English — Professional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== PROJECTS ========== -->
+<section id="projects" class="section-bg reveal">
+  <div class="section-hd">
+    <div class="eyebrow"></div>
+    <h2><span>Projects</span><br>Things I've <span>Built</span></h2>
+    <p>Hands-on projects from my learning journey</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-num"></div>
+      <h4>🛒 E-Commerce Platform</h4>
+      <p>Full stack shopping app with product listing, cart, user auth and order management. React.js frontend + Flask REST API backend with MySQL.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">React.js</span><span class="proj-tag">Flask</span>
+        <span class="proj-tag">MySQL</span><span class="proj-tag">REST API</span>
+      </div>
+      <a href="#" class="proj-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num"></div>
+      <h4>🎓 Student Management System</h4>
+      <p>Django-based web app for managing student records, attendance and grades with role-based access for admin and students.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span><span class="proj-tag">Django</span>
+        <span class="proj-tag">MySQL</span><span class="proj-tag">HTML/CSS</span>
+      </div>
+      <a href="#" class="proj-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num"></div>
+      <h4>✅ Task Manager CLI</h4>
+      <p>Command-line productivity tool in Python with SQLite. Create, prioritize, update and track tasks with persistent storage.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span><span class="proj-tag">SQLite</span>
+        <span class="proj-tag">CLI</span>
+      </div>
+      <a href="#" class="proj-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-num"></div>
+      <h4>🌐 Portfolio Website</h4>
+      <p>Responsive personal portfolio with animations, dark/light mode, mobile-first design. Built with HTML5, CSS3 and JavaScript.</p>
+      <div class="proj-tags">
+        <span class="proj-tag">HTML5</span><span class="proj-tag">CSS3</span>
+        <span class="proj-tag">JavaScript</span>
+      </div>
+      <a href="#" class="proj-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" class="section-surface reveal">
+  <div class="section-hd">
+    <div class="eyebrow"></div>
+    <h2>Contact <span>Me</span><br>Let's Work <span>Together</span></h2>
+    <p>I'm open to opportunities — reach out!</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="contact-wrap">
+    <div class="contact-grid">
+
+      <!-- Left: info + social box -->
+      <div class="contact-info">
+        <h3>Get In Touch</h3>
+        <p>I'm actively looking for my first job as a Python or Full Stack Developer. If you have a role, project or just want to connect — I'd love to hear from you!</p>
+
+        <div class="c-item">
+          <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div><div class="c-lbl">EMAIL</div><div class="c-val">03yuvaraj03@gmail.com</div></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+          <div><div class="c-lbl">PHONE</div><div class="c-val">+91 97865 67743</div></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div><div class="c-lbl">LOCATION</div><div class="c-val">Ramanathapuram, Tamil Nadu</div></div>
+        </div>
+
+        <!-- Social media box -->
+        <div class="social-box">
+          <h5>🌐 Connect on Social Media</h5>
+          <div class="social-links-grid">
+
+            <a href="" class="social-btn li" target="_blank" rel="noopener">
+              <div class="soc-icon" style="background:rgba(10,102,194,0.12);color:#0A66C2;">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </div>
+              <div>
+                <div class="soc-name">LinkedIn</div>
+                <div class="soc-handle">Connect professionally</div>
+              </div>
+            </a>
+
+            <a href="" class="social-btn gh" target="_blank" rel="noopener">
+              <div class="soc-icon" style="background:rgba(100,100,100,0.12);color:var(--light);">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <div>
+                <div class="soc-name">GitHub</div>
+                <div class="soc-handle">View my code</div>
+              </div>
+            </a>
+
+            <a href="" class="social-btn wa" target="_blank" rel="noopener">
+              <div class="soc-icon" style="background:rgba(37,211,102,0.12);color:#25D366;">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <div class="soc-name">WhatsApp</div>
+                <div class="soc-handle">Chat directly</div>
+              </div>
+            </a>
+
+            <a href="" class="social-btn ig" target="_blank" rel="noopener">
+              <div class="soc-icon" style="background:rgba(220,39,67,0.12);color:#e1306c;">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <div>
+                <div class="soc-name">Instagram</div>
+                <div class="soc-handle">Follow me</div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <form class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">YOUR NAME</label>
+            <input class="form-input" type="text" placeholder="Enter your Name" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">EMAIL</label>
+            <input class="form-input" type="email" placeholder="Abc@gmail.com" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">SUBJECT</label>
+          <input class="form-input" type="text" placeholder="Job Opportunity / Hiring" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">MESSAGE</label>
+          <textarea class="form-textarea" placeholder="Tell me about the opportunity..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="border:none;width:100%;justify-content:center;">
+          Send Message →
+        </button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-logo"></div>
+  <div class="footer-copy">© 2025 Yuvaraj · Built with HTML, CSS & JavaScript ❤️</div>
+  <div style="font-size:0.78rem;color:var(--muted);">Ramanathapuram, TN 🇮🇳</div>
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+  /* ── DARK / LIGHT TOGGLE ── */
+  const html = document.documentElement;
+  const btnD = document.getElementById('themeBtn');
+  const btnM = document.getElementById('themeBtnMob');
+  const icoD = document.getElementById('themeIcon');
+  const icoM = document.getElementById('themeIconMob');
+  const lblM = document.getElementById('mobThemeLabel');
+
+  function setTheme(t) {
+    html.setAttribute('data-theme', t);
+    localStorage.setItem('theme', t);
+    const dark = t === 'dark';
+    icoD.className = dark ? 'fa-solid fa-sun'  : 'fa-solid fa-moon';
+    icoM.className = dark ? 'fa-solid fa-sun'  : 'fa-solid fa-moon';
+    lblM.textContent = dark ? 'Switch to Light' : 'Switch to Dark';
+  }
+
+  setTheme(localStorage.getItem('theme') || 'dark');
+  btnD.addEventListener('click', () => setTheme(html.dataset.theme === 'dark' ? 'light' : 'dark'));
+  btnM.addEventListener('click', () => setTheme(html.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  /* ── HAMBURGER ── */
+  const ham  = document.getElementById('hamburger');
+  const mob  = document.getElementById('mobMenu');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mob.classList.toggle('open');
+    document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeMenu() {
+    ham.classList.remove('open'); mob.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  //ADDING MAIL TO MY PORTFOLIO //
+  function showEmailModal(title, msg) {
+      document.getElementById('modalEmoji').textContent = title.includes('✅') ? '✅' : '❌';
+      document.getElementById('modalTitle').textContent = title.replace('✅ ','').replace('❌ ','');
+      document.getElementById('modalMsg').textContent = msg;
+      document.getElementById('emailModal').classList.add('show');
+    }
+    function closeEmailModal() { document.getElementById('emailModal').classList.remove('show'); }
+    document.getElementById('emailModal').addEventListener('click', function(e) { if (e.target === this) closeEmailModal(); });
+
+    if (typeof emailjs !== 'undefined') emailjs.init(' rnmEzxOvHnkD8ccn3');
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn'), orig = btn.innerHTML;
+      btn.innerHTML = '<div class="btn-spinner"></div> Sending…';
+      btn.disabled = true;
+      this.querySelectorAll('input,textarea').forEach(el => el.disabled = true);
+      if (typeof emailjs !== 'undefined') {
+        emailjs.send('service_czzoh3q', ' template_xf9jpo8', {
+          name:    document.getElementById('name').value,
+          email:   document.getElementById('email').value,
+          message: document.getElementById('message').value
+        }).then(() => {
+          showEmailModal('✅ Sent!', "Thanks! I'll get back to you soon.");
+          btn.innerHTML = orig; btn.disabled = false;
+          this.reset();
+          this.querySelectorAll('input,textarea').forEach(el => el.disabled = false);
+        }).catch(err => {
+          console.error(err);
+          showEmailModal('❌ Failed', 'Something went wrong. Please email laliths202@gmail.com directly.');
+          btn.innerHTML = orig; btn.disabled = false;
+          this.querySelectorAll('input,textarea').forEach(el => el.disabled = false);
+        });
+      } else {
+        showEmailModal('✅ Sent!', 'Thanks for reaching out!');
+        btn.innerHTML = orig; btn.disabled = false;
+        this.reset();
+        this.querySelectorAll('input,textarea').forEach(el => el.disabled = false);
+      }
+    });
+</script>
+</body>
+</html>

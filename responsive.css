@@ -1,0 +1,1666 @@
+ 
+[data-theme="dark"] {
+  --bg:           #050A0E;           /* page background */
+  --surface:      #0C1318;           /* slightly lighter surface */
+  --card:         #111920;           /* card / panel background */
+  --border:       #1E2D38;           /* border colour */
+  --teal:         #00D4B8;           /* primary accent colour */
+  --teal2:        #00A896;           /* darker teal for hover */
+  --amber:        #F5A623;           /* secondary accent (gold) */
+  --text:         #E8F0F5;           /* main text colour */
+  --muted:        #6B8A9A;           /* subdued / placeholder text */
+  --light:        #A8C0CC;           /* lighter body text */
+  --nav-bg:       rgba(5,10,14,0.92);/* semi-transparent navbar */
+
+  /* Box shadows — used on cards, buttons, etc. */
+  --shadow:       0 8px 32px rgba(0,0,0,0.55), 0 0 0 1px #1E2D38;
+  --shadow-hover: 0 20px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(0,212,184,0.4), 0 0 24px rgba(0,212,184,0.1);
+  --shadow-card:  0 4px 24px rgba(0,0,0,0.4), 0 0 0 1px #1E2D38;
+  --glow:         0 0 24px rgba(0,212,184,0.22); /* teal glow effect */
+
+  /* Colour for the two decorative background orbs */
+  --orb1:         rgba(0,212,184,0.10);
+  --orb2:         rgba(245,166,35,0.08);
+}
+
+/* --- Light theme ------------------------------------------- */
+[data-theme="light"] {
+  --bg:           #F0F6FA;
+  --surface:      #FFFFFF;
+  --card:         #FFFFFF;
+  --border:       #C8DDE8;
+  --teal:         #009688;
+  --teal2:        #00796B;
+  --amber:        #E6920A;
+  --text:         #0D1F2D;
+  --muted:        #5A7A8A;
+  --light:        #3D6070;
+  --nav-bg:       rgba(240,246,250,0.96);
+
+  --shadow:       0 4px 20px rgba(0,150,136,0.10), 0 0 0 1px #C8DDE8;
+  --shadow-hover: 0 12px 36px rgba(0,150,136,0.20), 0 0 0 1px rgba(0,150,136,0.5);
+  --shadow-card:  0 2px 16px rgba(0,150,136,0.08), 0 0 0 1px #C8DDE8;
+  --glow:         0 0 18px rgba(0,150,136,0.15);
+
+  --orb1:         rgba(0,150,136,0.06);
+  --orb2:         rgba(230,146,10,0.05);
+}
+
+
+/* ============================================================
+   2. RESET & BASE STYLES
+   ------------------------------------------------------------
+   Browsers add their own margin/padding by default.
+   We remove those so every element starts from zero.
+   ============================================================ */
+
+/* Remove margin and padding from every element */
+*, *::before, *::after {
+  box-sizing: border-box; /* padding is included inside the element's width */
+  margin: 0;
+  padding: 0;
+}
+
+/* Smooth scrolling when anchor links (#about, #skills, etc.) are clicked */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Set the default font, background colour, and text colour for the whole page */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden; /* prevent horizontal scroll */
+  transition: background 0.4s, color 0.4s; /* smooth theme change */
+}
+
+/* Remove underline from all links and inherit the surrounding text colour */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Remove bullet points from all lists */
+ul {
+  list-style: none;
+}
+
+
+/* ============================================================
+   3. BACKGROUND ORBS
+   ------------------------------------------------------------
+   Two large blurry circles fixed behind all content.
+   They use radial-gradient to fade out at the edges.
+   pointer-events: none means they never block clicks.
+   ============================================================ */
+
+/* Base styles shared by both orbs */
+.orb {
+  position: fixed;       /* stays in place when you scroll */
+  border-radius: 50%;    /* makes it a circle */
+  pointer-events: none;  /* can't be clicked */
+  z-index: 0;            /* sits behind everything */
+  animation: orb-float 8s ease-in-out infinite;
+}
+
+/* Top-left teal orb */
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--orb1), transparent 70%);
+  top: -150px;
+  left: -150px;
+}
+
+/* Bottom-right amber orb (starts its animation 4 seconds later) */
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--orb2), transparent 70%);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: 4s;
+}
+
+/* Orb gently drifts up and down */
+@keyframes orb-float {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(20px, 28px); }
+}
+
+
+/* ============================================================
+   4. NAVBAR
+   ------------------------------------------------------------
+   Fixed bar at the top of the screen.
+   Uses flexbox to space the logo, links, and theme button.
+   backdrop-filter: blur() gives the frosted-glass look.
+   ============================================================ */
+
+nav {
+  position: fixed;           /* always visible at the top */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;             /* sits above all page content */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 48px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px); /* frosted-glass blur effect */
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  transition: background 0.4s, border-color 0.4s;
+  animation: fade-down 0.7s ease both; /* slides in from top on load */
+}
+
+/* Logo text on the left side of the navbar */
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  z-index: 1001;
+  transition: .4s;
+}
+
+/* The teal-coloured part of the logo name */
+.nav-logo span {
+  color: var(--teal);
+}
+
+/* Logo hover: slides right and glows */
+.nav-logo:hover {
+  transform: translateX(40px);
+  font-family: sans-serif;
+  color: #00D4B8;
+  border: 2px solid whitesmoke;
+  border-radius: 20px;
+  padding: 3px;
+  color: var(--teal);
+  text-shadow: 0 0 16px rgba(0,212,184,0.4);
+}
+
+/* The list of navigation links (Home, About, Skills…) */
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+/* Each navigation link */
+.nav-links a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.2s;
+  position: relative;    /* needed for the underline pseudo-element below */
+  padding-bottom: 4px;
+}
+
+/* The animated underline — it is invisible (scaleX 0) by default */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--teal);
+  transform: scaleX(0);        /* hidden: scaled to zero width */
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+/* On hover: show the teal underline by scaling it back to full width */
+.nav-links a:hover {
+  color: var(--teal);
+}
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Dark / Light mode toggle button (the sun/moon icon) */
+.theme-btn {
+  width: 42px;
+  height: 42px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--teal);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s;
+  margin-left: 12px;
+}
+
+.theme-btn:hover {
+  background: var(--teal);
+  color: #050A0E;
+  border-color: var(--teal);
+  box-shadow: var(--glow);
+}
+
+/* Hamburger button — three horizontal lines, shown only on mobile */
+.hamburger {
+  display: none;           /* hidden on desktop */
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  z-index: 1001;
+  padding: 4px;
+}
+
+/* Each line of the hamburger icon */
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* When the menu is open, the three lines rotate to form an X */
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ============================================================
+   5. MOBILE MENU OVERLAY
+   ------------------------------------------------------------
+   Full-screen dark overlay with large nav links.
+   Hidden by default; shown with the .open class (added by JS).
+   ============================================================ */
+
+.mob-menu {
+  display: none;           /* hidden until toggled */
+  position: fixed;
+  inset: 0;                /* covers the entire screen */
+  background: rgba(5,10,14,0.97);
+  backdrop-filter: blur(24px);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* Show the overlay when JavaScript adds the .open class */
+.mob-menu.open {
+  display: flex;
+}
+
+/* Large nav links inside the mobile overlay */
+.mob-menu a {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+.mob-menu a:hover {
+  color: var(--teal);
+}
+
+/* Bottom area with the "Switch to Light" label and theme button */
+.mob-menu-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.mob-menu-bottom span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+
+/* ============================================================
+   6. TICKER / SCROLLING BANNER
+   ------------------------------------------------------------
+   A teal strip just below the navbar that scrolls text
+   continuously from right to left using a CSS animation.
+   The text is duplicated in the HTML so the loop is seamless.
+   ============================================================ */
+
+/* The outer wrapper — clips the overflowing scrolling text */
+.ticker-wrap {
+  background: var(--teal);
+  overflow: hidden;        /* hides text that scrolls out of view */
+  padding: 10px 0;
+  margin-top: 71px;        /* pushes it below the fixed navbar */
+  position: relative;
+  z-index: 1;
+}
+
+/* The moving inner track — wider than the screen */
+.ticker-track {
+  display: flex;
+  width: max-content;      /* as wide as all its children combined */
+  animation: ticker 28s linear infinite; /* scrolls at constant speed */
+}
+
+/* Each individual text item in the ticker */
+.ticker-item {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #050A0E;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0 26px;
+}
+
+/* The separator symbol between ticker items */
+.ticker-sep {
+  color: rgba(5,10,14,0.35);
+  padding: 0 4px;
+}
+
+/* Slides the whole track exactly 50% to the left (half = one copy of text) */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+/* ============================================================
+   7. SHARED / REUSABLE STYLES
+   ------------------------------------------------------------
+   These classes are used across multiple sections so we define
+   them once here instead of repeating them.
+   ============================================================ */
+
+/* Every <section> gets the same vertical padding and z-index */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 90px 48px;
+}
+
+/* Background colour helpers — applied directly on each <section> */
+.section-bg      { background: var(--bg); }
+.section-surface { background: var(--surface); }
+
+/* Section heading block (eyebrow label + h2 title + subtitle) */
+.section-hd {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+/* Small all-caps label above the main heading */
+.section-hd .eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+
+/* Main section heading */
+.section-hd h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem); /* fluid: grows with screen width */
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+/* Highlighted word(s) inside the heading */
+.section-hd h2 span {
+  color: var(--teal);
+}
+
+/* Sub-heading text below the main title */
+.section-hd p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Short gradient line under the heading */
+.underline {
+  width: 52px;
+  height: 3px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+  border-radius: 2px;
+}
+
+/* Thin horizontal line used to separate sections visually */
+.divider {
+  height: 1px;
+  margin: 0 48px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+/* --- Buttons ---------------------------------------------- */
+
+/* Base button styles — shared by all button variants */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s;
+}
+
+/* Filled teal button (e.g. "View Projects") */
+.btn-primary {
+  background: var(--teal);
+  color: #050A0E;
+  box-shadow: 0 4px 18px rgba(0,212,184,0.28);
+}
+
+.btn-primary:hover {
+  background: var(--teal2);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+/* Ghost / outline button (e.g. "Hire Me") */
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-outline:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+/* --- Scroll Reveal ---------------------------------------- */
+/* Elements with class .reveal start invisible (opacity 0, shifted down).
+   JavaScript adds .visible when they scroll into the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Keyframe Animations ---------------------------------- */
+
+/* Slides content up from below (used on hero text) */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Slides content down from above (used on the navbar) */
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Pulsing dot — used for the "Open to Work" indicator */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: .4; transform: scale(.8); }
+}
+
+
+/* ============================================================
+   8. HERO SECTION  (#home)
+   ------------------------------------------------------------
+   Full-viewport-height introduction with a two-column grid:
+   left = text content, right = profile card.
+   ============================================================ */
+
+#home {
+  min-height: calc(100vh - 71px); /* fill screen minus navbar height */
+  display: flex;
+  align-items: center;
+  padding: 80px 48px;
+}
+
+/* Two-column grid: text on the left, profile card on the right */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 355px; /* left takes remaining space, right is fixed */
+  gap: 60px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Small "Available for work" pill badge above the name */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--teal);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px solid rgba(0,212,184,0.3);
+  border-radius: 100px;
+  margin-bottom: 22px;
+  animation: fade-up 0.7s 0.2s ease both;
+}
+
+/* Small green blinking dot inside the badge */
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--teal);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+/* Large "Hi, I'm Yuvaraj" heading */
+.hero-name {
+  font-family: sans-serif;
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--text);
+  margin-bottom: 12px;
+  animation: fade-up 0.7s 0.35s ease both;
+}
+
+/* Highlighted name in teal */
+.hero-name span {
+  color: var(--teal);
+}
+
+/* Job title / role line */
+.hero-role {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-weight: 600;
+  color: var(--amber);
+  margin-bottom: 20px;
+  animation: fade-up 0.7s 0.5s ease both;
+}
+
+/* Short bio / description paragraph */
+.hero-desc {
+  font-size: 0.97rem;
+  color: var(--light);
+  max-width: 510px;
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 32px;
+  animation: fade-up 0.7s 0.65s ease both;
+}
+
+/* Row of CTA buttons ("View Projects", "Hire Me") */
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  animation: fade-up 0.7s 0.8s ease both;
+}
+
+/* Row of social media icon buttons */
+.hero-socials {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+  animation: fade-up 0.7s 0.95s ease both;
+}
+
+/* Individual social icon button (square with rounded corners) */
+.soc {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 1rem;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s;
+}
+
+/* Lift up on hover */
+.soc:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+/* Brand-specific hover colours */
+.soc.li:hover { background: #0A66C2; border-color: #0A66C2; color: #fff; }          /* LinkedIn blue */
+.soc.gh:hover { background: #24292e; border-color: #555;    color: #fff; }          /* GitHub dark */
+.soc.wa:hover { background: #25D366; border-color: #25D366; color: #fff; }          /* WhatsApp green */
+.soc.ig:hover { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); border-color: #dc2743; color: #fff; } /* Instagram gradient */
+
+/* --- Hero Profile Card (right column) -------------------- */
+
+.hero-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s;
+  animation: fade-up 0.7s 0.5s ease both;
+}
+
+/* Colourful gradient line across the top of the card */
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+}
+
+/* Card lifts on hover */
+.hero-card:hover {
+  border-color: rgba(0,212,184,0.45);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-6px);
+}
+
+/* Circular profile photo container */
+.avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--amber)); /* fallback if no image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #050A0E;
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 0 3px var(--card), var(--glow);
+  overflow: hidden;
+}
+
+/* The profile photo itself */
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+}
+
+/* Name shown on the card */
+.card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+/* Role/title shown on the card */
+.card-role {
+  font-size: 0.76rem;
+  color: var(--teal);
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* 2×2 grid of quick-stat boxes on the card */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* Individual stat box */
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 8px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s;
+}
+
+.stat-box:hover {
+  border-color: var(--teal);
+  box-shadow: var(--glow);
+  transform: scale(1.04);
+}
+
+/* The big number inside each stat box */
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--teal);
+  line-height: 1;
+}
+
+/* The small label below the number */
+.stat-lbl {
+  font-size: 0.66rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* "Available for work" badge at the bottom of the card */
+.avail-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,212,184,0.08);
+  border: 1px solid rgba(0,212,184,0.25);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 0.8rem;
+  color: var(--teal);
+  font-weight: 500;
+  box-shadow: var(--glow);
+}
+
+
+/* ============================================================
+   9. ABOUT SECTION  (#about)
+   ------------------------------------------------------------
+   Three-column grid: photo | bio text | detail cards.
+   On tablet the detail cards column is hidden.
+   ============================================================ */
+
+/* Centre the about content and limit its maximum width */
+.about-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Three-column layout: photo (fixed) | text | cards */
+.about-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr 1fr;
+  gap: 44px;
+  align-items: start;
+  margin-top: 44px;
+}
+
+/* --- Photo column ----------------------------------------- */
+
+.about-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Styled frame around the profile photo */
+.photo-frame {
+  width: 220px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  box-shadow: 0 0 0 4px var(--card), 0 0 0 6px var(--teal), 0 16px 40px rgba(0,0,0,0.5), var(--glow);
+  transition: all 0.4s;
+}
+
+/* Frame glows amber and scales up slightly on hover */
+.photo-frame:hover {
+  box-shadow: 0 0 0 4px var(--card), 0 0 0 6px var(--amber), 0 24px 55px rgba(0,0,0,0.6), 0 0 36px rgba(0,212,184,0.25);
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* The actual photo — fills the frame and keeps focus on the face */
+.photo-frame img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+/* "Open to Work" status badge under the photo */
+.photo-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(0,212,184,0.08);
+  border: 1px solid rgba(0,212,184,0.3);
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--teal);
+  font-weight: 600;
+  box-shadow: var(--glow);
+}
+
+/* --- Bio text column ------------------------------------- */
+
+.about-text p {
+  color: var(--light);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  font-weight: 300;
+  margin-bottom: 15px;
+}
+
+/* 2-column grid of personal info items (Name, Email, etc.) */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  margin: 20px 0 24px;
+}
+
+/* One info item: a label + a value side by side */
+.info-item {
+  font-size: 0.84rem;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.info-item .lbl {
+  font-weight: 600;
+  color: var(--teal);
+  white-space: nowrap; /* don't let the label wrap onto two lines */
+}
+
+.info-item .val {
+  color: var(--light);
+}
+
+/* Row of personality trait pills */
+.traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* Individual trait pill */
+.trait {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 13px;
+  font-size: 0.78rem;
+  color: var(--light);
+  box-shadow: var(--shadow-card);
+  transition: all 0.25s;
+  cursor: default;
+}
+
+.trait:hover {
+  background: rgba(0,212,184,0.1);
+  border-color: var(--teal);
+  color: var(--teal);
+  transform: translateY(-2px);
+}
+
+/* Container for "Contact Me" and "Download CV" buttons side by side */
+.about-btn-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+/* Download CV button — ghost style with a shimmer overlay on hover */
+.btn-download {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Invisible shimmer overlay — becomes visible on hover */
+.btn-download::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,212,184,0.08), rgba(245,166,35,0.08));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-download:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+/* Show the shimmer on hover */
+.btn-download:hover::before {
+  opacity: 1;
+}
+
+/* Bouncing download icon inside the button */
+.btn-download i {
+  font-size: 0.85rem;
+  animation: bounce-down 1.8s ease-in-out infinite;
+}
+
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(3px); }
+}
+
+/* --- Detail cards column (Education, Specialization, Location) -- */
+
+.detail-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Teal gradient line at the bottom of each card — invisible until hover */
+.detail-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal), transparent);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+/* Card lifts and border glows on hover */
+.detail-card:hover {
+  border-color: rgba(0,212,184,0.45);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+/* Show the bottom line on hover */
+.detail-card:hover::after {
+  opacity: 1;
+}
+
+/* Small coloured label pill inside each detail card */
+.d-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+/* Colour variants for the badge */
+.d-teal  { background: rgba(0,212,184,0.1);  color: var(--teal); }
+.d-amber { background: rgba(245,166,35,0.1); color: var(--amber); }
+.d-blue  { background: rgba(40,140,255,0.1); color: #4FC3F7; }
+
+.detail-card h4 { font-size: 0.98rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.detail-card p  { font-size: 0.84rem; color: var(--light); }
+
+/* Subtitle text inside detail cards */
+.d-sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.d-sub.teal  { color: var(--teal); }
+.d-sub.amber { color: var(--amber); }
+
+
+/* ============================================================
+   10. EDUCATION SECTION  (#education)
+   ------------------------------------------------------------
+   A vertical timeline: a gradient line runs down the left,
+   and each entry has a dot icon + a content card.
+   ============================================================ */
+
+#education {
+  background: var(--bg);
+}
+
+/* Constrain width and position the vertical timeline line */
+.edu-timeline {
+  max-width: 820px;
+  margin: 0 auto;
+  position: relative; /* needed so ::before is positioned relative to this */
+}
+
+/* The vertical gradient line running down the left of the timeline */
+.edu-timeline::before {
+  content: '';
+  position: absolute;
+  left: 22px;    /* lines up with the centre of the dot icons */
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--teal), var(--amber), transparent);
+}
+
+/* One timeline entry: icon dot on the left + card on the right */
+.edu-item {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+/* The circular icon (emoji) that sits on the timeline line */
+.edu-dot {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  flex-shrink: 0;            /* never shrinks — always the same size */
+  background: var(--card);
+  border: 2px solid var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: var(--glow);
+  z-index: 1;                /* sits on top of the timeline line */
+}
+
+/* The card next to each dot */
+.edu-body {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  flex: 1;                   /* takes all remaining horizontal space */
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s;
+}
+
+/* Card slides right and glows on hover */
+.edu-body:hover {
+  border-color: rgba(0,212,184,0.4);
+  box-shadow: var(--shadow-hover);
+  transform: translateX(6px);
+}
+
+/* Coloured year/date badge at the top of each card */
+.edu-year {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.edu-body h4    { font-size: 1rem;   font-weight: 700; color: var(--text);  margin-bottom: 4px; }
+.edu-body p     { font-size: 0.84rem; color: var(--light); margin-bottom: 3px; }
+.edu-body .grade{ font-size: 0.8rem;  color: var(--teal);  font-weight: 600; }
+
+
+/* ============================================================
+   11. SKILLS SECTION  (#skills)
+   ------------------------------------------------------------
+   A 3-column grid of skill category cards, each with tags.
+   ============================================================ */
+
+/* 3-column grid of skill cards */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Individual skill category card */
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s;
+}
+
+/* Card lifts and glows on hover */
+.skill-card:hover {
+  border-color: rgba(0,212,184,0.45);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-6px);
+}
+
+/* Large emoji icon at the top of each skill card */
+.sk-icon {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* Category heading inside the skill card */
+.skill-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+/* Wrapping row of skill tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Individual skill tag pill */
+.tag {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 11px;
+  font-size: 0.74rem;
+  color: var(--light);
+  box-shadow: var(--shadow-card);
+  transition: all 0.22s;
+}
+
+/* Tag highlights teal on hover */
+.tag:hover {
+  background: rgba(0,212,184,0.1);
+  border-color: var(--teal);
+  color: var(--teal);
+  transform: scale(1.05);
+}
+
+
+/* ============================================================
+   12. PROJECTS SECTION  (#projects)
+   ------------------------------------------------------------
+   A 2-column grid of project cards.
+   Each card has a number, title, description, tech tags, and a link.
+   ============================================================ */
+
+/* 2-column grid of project cards */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Individual project card */
+.proj-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column; /* stacks children vertically */
+  transition: all 0.35s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient left border strip — invisible until hover */
+.proj-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--teal), var(--amber));
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+/* Card lifts on hover */
+.proj-card:hover {
+  border-color: rgba(0,212,184,0.45);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-6px);
+}
+
+/* Show the left border strip on hover */
+.proj-card:hover::before {
+  opacity: 1;
+}
+
+/* Large ghost number (decorative) at the top of the card */
+.proj-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: rgba(0,212,184,0.07); /* very faint */
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.proj-card h4 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.proj-card p  { font-size: 0.88rem; color: var(--light); line-height: 1.7; margin-bottom: 16px; font-weight: 300; flex: 1; }
+
+/* Row of technology tags */
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+/* Individual project technology tag */
+.proj-tag {
+  background: rgba(0,212,184,0.08);
+  border: 1px solid rgba(0,212,184,0.22);
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 0.71rem;
+  color: var(--teal);
+  font-weight: 500;
+  transition: all 0.22s;
+}
+
+.proj-tag:hover {
+  background: rgba(0,212,184,0.18);
+  transform: scale(1.05);
+}
+
+/* "View Project →" link at the bottom of each card */
+.proj-link {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.proj-link:hover {
+  color: var(--teal);
+}
+
+
+/* ============================================================
+   13. CONTACT SECTION  (#contact)
+   ------------------------------------------------------------
+   Two-column layout: left = contact info + social links, right = form.
+   ============================================================ */
+
+#contact {
+  background: var(--surface);
+}
+
+/* Centre and constrain the contact content */
+.contact-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Two equal columns */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* --- Left column: contact info --------------------------- */
+
+.contact-info h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.contact-info > p {
+  font-size: 0.92rem;
+  color: var(--light);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 26px;
+}
+
+/* One contact info row (icon + label + value) */
+.c-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+/* Square icon container */
+.c-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--teal);
+  box-shadow: var(--shadow-card);
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+/* Icon background fills with teal on row hover */
+.c-item:hover .c-icon {
+  background: var(--teal);
+  color: #050A0E;
+  border-color: var(--teal);
+  box-shadow: var(--glow);
+  transform: scale(1.1);
+}
+
+.c-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; }
+.c-val { font-size: 0.92rem; color: var(--text); }
+
+/* Social media card inside the contact section */
+.social-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 20px;
+  margin-top: 22px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.35s;
+}
+
+.social-box:hover {
+  border-color: rgba(0,212,184,0.35);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Heading inside the social box */
+.social-box h5 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 16px;
+}
+
+/* 2×2 grid of social platform buttons */
+.social-links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* One social platform button */
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+/* Coloured icon square inside the button */
+.social-btn .soc-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.social-btn .soc-name   { font-size: 0.85rem; font-weight: 600; color: var(--text); transition: color 0.3s; }
+.social-btn .soc-handle { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+
+/* Brand-specific hover effects for each social button */
+.social-btn.li:hover { border-color: #0A66C2; box-shadow: 0 4px 20px rgba(10,102,194,0.2); transform: translateY(-3px); }
+.social-btn.li:hover .soc-icon { background: #0A66C2; color: #fff; }
+.social-btn.li:hover .soc-name { color: #0A66C2; }
+
+.social-btn.gh:hover { border-color: #6e40c9; box-shadow: 0 4px 20px rgba(110,64,201,0.2); transform: translateY(-3px); }
+.social-btn.gh:hover .soc-icon { background: #24292e; color: #fff; }
+.social-btn.gh:hover .soc-name { color: #c9b1ff; }
+
+.social-btn.wa:hover { border-color: #25D366; box-shadow: 0 4px 20px rgba(37,211,102,0.2); transform: translateY(-3px); }
+.social-btn.wa:hover .soc-icon { background: #25D366; color: #fff; }
+.social-btn.wa:hover .soc-name { color: #25D366; }
+
+.social-btn.ig:hover { border-color: #dc2743; box-shadow: 0 4px 20px rgba(220,39,67,0.2); transform: translateY(-3px); }
+.social-btn.ig:hover .soc-icon { background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+.social-btn.ig:hover .soc-name { color: #e1306c; }
+
+/* --- Right column: contact form -------------------------- */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Side-by-side row (Name + Email) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Each label + input pair */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Small all-caps label above each input */
+.form-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* Text inputs and the textarea */
+.form-input,
+.form-textarea {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s, box-shadow 0.25s;
+  resize: none;
+}
+
+/* Teal ring when the user clicks into an input */
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0,212,184,0.12), var(--shadow-card);
+}
+
+/* Placeholder text colour */
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--muted);
+}
+
+/* Message textarea fixed height */
+.form-textarea {
+  height: 100px;
+}
+
+
+/* ============================================================
+   14. FOOTER
+   ------------------------------------------------------------
+   Simple three-item flex row: logo | copyright | location.
+   ============================================================ */
+
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 26px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.footer-logo span { color: var(--teal); }
+
+.footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+.footer-socs { display: flex; gap: 10px; }
+
+
+/* ============================================================
+   15. RESPONSIVE STYLES
+   ------------------------------------------------------------
+   Media queries adjust the layout at three breakpoints:
+   - ≤ 1024px  →  Tablet
+   - ≤ 768px   →  Mobile
+   - ≤ 480px   →  Small Mobile
+   ============================================================ */
+
+/* --- Tablet (screens up to 1024px wide) ------------------- */
+@media (max-width: 1024px) {
+
+  /* Reduce hero card width */
+  .hero-grid { grid-template-columns: 1fr 300px; gap: 36px; }
+
+  /* Show only photo + bio columns; hide the detail-cards column */
+  .about-grid { grid-template-columns: 220px 1fr; }
+  .about-grid > div:last-child { display: none; }
+
+  /* Skills become a 2-column grid */
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* --- Mobile (screens up to 768px wide) -------------------- */
+@media (max-width: 768px) {
+
+  /* Reduce navbar padding on mobile */
+  nav { padding: 13px 20px; }
+
+  /* Hide desktop nav links; show hamburger button instead */
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  /* Less padding inside sections */
+  section  { padding: 68px 20px; }
+  .divider { margin: 0 20px; }
+
+  /* Hero stacks into a single column */
+  #home { padding: 48px 20px 64px; min-height: auto; }
+  .hero-grid    { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+  .hero-desc    { max-width: 100%; }
+  .hero-btns    { justify-content: center; }
+  .hero-socials { justify-content: center; }
+  .hero-card    { max-width: 320px; margin: 0 auto; }
+
+  /* About section becomes single column */
+  .about-grid        { grid-template-columns: 1fr; }
+  .about-photo       { margin-bottom: 4px; }
+  .info-grid         { grid-template-columns: 1fr; }
+  .about-btn-group   { justify-content: center; }
+
+  /* Skills 2-column, projects 1-column */
+  .skills-grid   { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .projects-grid { grid-template-columns: 1fr; }
+
+  /* Contact form and social buttons stack vertically */
+  .contact-grid      { grid-template-columns: 1fr; gap: 32px; }
+  .form-row          { grid-template-columns: 1fr; }
+  .social-links-grid { grid-template-columns: 1fr; }
+
+  /* Footer centred on mobile */
+  footer       { padding: 18px 20px; justify-content: center; text-align: center; }
+  .footer-socs { justify-content: center; }
+
+  /* Adjust timeline line and dot for smaller width */
+  .edu-timeline::before { left: 18px; }
+  .edu-dot { width: 38px; height: 38px; font-size: 0.95rem; }
+}
+
+/* --- Small Mobile (screens up to 480px wide) -------------- */
+@media (max-width: 480px) {
+
+  /* Skills become a single column */
+  .skills-grid { grid-template-columns: 1fr; }
+
+  /* Slightly smaller hero name */
+  .hero-name { font-size: 2.2rem; letter-spacing: -1px; }
+
+  /* Keep stats grid 2-column even on very small screens */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
